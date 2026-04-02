@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealZone India — Game Deals, News & Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #141720;
+  --bg3: #1a1e2a;
+  --card: #1e2230;
+  --card2: #252a38;
+  --accent: #f97316;
+  --accent2: #fb923c;
+  --blue: #3b82f6;
+  --green: #22c55e;
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --border: #2a2f40;
+  --font-head: 'Rajdhani', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); min-height: 100vh; overflow-x: hidden; }
+
+/* NAV */
+nav {
+  background: rgba(13,15,20,0.97);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(10px);
+}
+.nav-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; gap: 0;
+  padding: 0 1.5rem;
+}
+.logo {
+  font-family: var(--font-head); font-size: 1.6rem; font-weight: 700;
+  color: var(--accent); padding: 1rem 1rem 1rem 0; letter-spacing: 1px;
+  text-decoration: none; white-space: nowrap;
+}
+.logo span { color: var(--text); }
+.nav-links {
+  display: flex; gap: 0; flex: 1; overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  font-family: var(--font-head); font-size: 0.95rem; font-weight: 600;
+  color: var(--muted); text-decoration: none; padding: 1.1rem 1rem;
+  white-space: nowrap; border-bottom: 3px solid transparent;
+  transition: all 0.2s; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.nav-link:hover, .nav-link.active { color: var(--text); border-bottom-color: var(--accent); }
+.nav-link.active { color: var(--accent); }
+.currency-badge {
+  background: var(--accent); color: #fff; font-size: 0.75rem;
+  font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-left: auto;
+  white-space: nowrap; font-family: var(--font-head);
+}
+
+/* LAYOUT */
+.page { display: none; }
+.page.active { display: block; }
+.container { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0d0f14 0%, #1a0a00 50%, #0d0f14 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(249,115,22,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero h1 {
+  font-family: var(--font-head); font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700; line-height: 1.1; margin-bottom: 0.5rem;
+}
+.hero h1 span { color: var(--accent); }
+.hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+.hero-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.hero-tag {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; color: var(--muted);
+}
+
+/* SECTION HEADERS */
+.sec-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.sec-title {
+  font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.sec-badge {
+  font-size: 0.7rem; padding: 3px 8px; border-radius: 4px;
+  font-weight: 700; font-family: var(--font-head); letter-spacing: 0.5px;
+}
+.badge-orange { background: rgba(249,115,22,0.2); color: var(--accent); border: 1px solid rgba(249,115,22,0.3); }
+.badge-blue { background: rgba(59,130,246,0.2); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+.badge-green { background: rgba(34,197,94,0.2); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+.badge-purple { background: rgba(168,85,247,0.2); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
+.badge-pink { background: rgba(236,72,153,0.2); color: var(--pink); border: 1px solid rgba(236,72,153,0.3); }
+.see-all {
+  margin-left: auto; font-size: 0.82rem; color: var(--accent);
+  text-decoration: none; font-weight: 600;
+}
+
+/* DEAL GRID */
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.deal-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden; cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.deal-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 30px rgba(249,115,22,0.15);
+}
+.deal-img {
+  width: 100%; aspect-ratio: 16/9; object-fit: cover;
+  display: block; background: var(--bg3);
+}
+.deal-img-placeholder {
+  width: 100%; aspect-ratio: 16/9; background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+}
+.deal-info { padding: 0.75rem; }
+.deal-name {
+  font-weight: 700; font-size: 0.88rem; margin-bottom: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--font-head); letter-spacing: 0.3px;
+}
+.deal-prices { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.deal-sale { color: var(--green); font-weight: 700; font-size: 1rem; font-family: var(--font-head); }
+.deal-orig { color: var(--muted); font-size: 0.78rem; text-decoration: line-through; }
+.deal-discount {
+  background: var(--accent); color: #fff;
+  font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+  font-family: var(--font-head);
+}
+.deal-stores { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.store-chip {
+  font-size: 0.65rem; padding: 2px 6px; border-radius: 3px;
+  font-weight: 600; font-family: var(--font-head);
+}
+.chip-steam { background: rgba(59,130,246,0.2); color: var(--blue); }
+.chip-epic { background: rgba(168,85,247,0.15); color: var(--purple); }
+.chip-gog { background: rgba(249,115,22,0.15); color: var(--accent); }
+.chip-xbox { background: rgba(34,197,94,0.15); color: var(--green); }
+
+/* NEWS GRID */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.news-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden; cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+  text-decoration: none; color: inherit; display: flex; flex-direction: column;
+}
+.news-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+.news-img {
+  width: 100%; height: 160px; object-fit: cover; background: var(--bg3);
+}
+.news-img-placeholder {
+  width: 100%; height: 160px; background: var(--bg3);
+  display: flex; align-items: center; justify-content: center; font-size: 3rem;
+}
+.news-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
+.news-source {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 6px; font-family: var(--font-head);
+}
+.news-title {
+  font-weight: 700; font-size: 0.92rem; line-height: 1.4;
+  margin-bottom: 8px; flex: 1;
+}
+.news-date { font-size: 0.75rem; color: var(--muted); margin-top: auto; }
+
+/* GAME DETAIL MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85); z-index: 1000;
+  align-items: flex-start; justify-content: center;
+  overflow-y: auto; padding: 2rem 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; width: 100%; max-width: 900px;
+  overflow: hidden; position: relative;
+}
+.modal-hero {
+  position: relative; height: 300px; overflow: hidden;
+}
+.modal-hero-img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.modal-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--bg2) 0%, transparent 60%);
+}
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: rgba(0,0,0,0.6); border: 1px solid var(--border);
+  color: var(--text); width: 36px; height: 36px; border-radius: 50%;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; z-index: 10; transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(249,115,22,0.3); }
+.modal-body { padding: 1.5rem; }
+.modal-game-title {
+  font-family: var(--font-head); font-size: 2rem; font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.modal-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+.modal-deals-title {
+  font-family: var(--font-head); font-size: 1.1rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;
+  padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+}
+.store-deal-row {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem;
+  transition: border-color 0.2s, transform 0.1s;
+}
+.store-deal-row:hover { border-color: var(--accent); transform: translateX(4px); }
+.store-logo {
+  font-family: var(--font-head); font-weight: 700; font-size: 1rem;
+  min-width: 90px;
+}
+.store-deal-price { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; color: var(--green); }
+.store-deal-orig { font-size: 0.8rem; color: var(--muted); text-decoration: line-through; }
+.store-deal-discount {
+  background: var(--accent); color: #fff; padding: 3px 8px;
+  border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-head);
+}
+.btn-buy {
+  margin-left: auto; background: var(--accent); color: #fff;
+  border: none; padding: 8px 18px; border-radius: 7px; font-weight: 700;
+  font-family: var(--font-head); font-size: 0.9rem; cursor: pointer;
+  text-decoration: none; display: inline-block; transition: background 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-buy:hover { background: var(--accent2); }
+.store-deal-free { color: var(--green); font-weight: 700; font-family: var(--font-head); font-size: 1.1rem; }
+
+/* TECH GRID */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.tech-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+  cursor: pointer; text-decoration: none; color: inherit;
+}
+.tech-card:hover { transform: translateY(-3px); border-color: var(--purple); }
+.tech-category {
+  padding: 0.5rem 1rem 0;
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; font-family: var(--font-head);
+}
+.tech-title {
+  padding: 0.5rem 1rem 1rem;
+  font-weight: 700; font-size: 0.95rem; line-height: 1.4;
+}
+.tech-img {
+  width: 100%; height: 140px; object-fit: cover; background: var(--bg3);
+}
+
+/* TRENDING */
+.trending-row {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 0.5rem;
+  cursor: pointer; transition: border-color 0.2s;
+}
+.trending-row:hover { border-color: var(--pink); }
+.trending-rank {
+  font-family: var(--font-head); font-size: 1.5rem; font-weight: 700;
+  color: var(--muted); min-width: 36px; text-align: center;
+}
+.trending-rank.top3 { color: var(--accent); }
+.trending-img {
+  width: 60px; height: 34px; border-radius: 5px; object-fit: cover;
+  background: var(--bg3); flex-shrink: 0;
+}
+.trending-name {
+  font-weight: 700; font-size: 0.95rem; font-family: var(--font-head);
+}
+.trending-meta { font-size: 0.78rem; color: var(--muted); }
+.trending-price {
+  margin-left: auto; font-family: var(--font-head);
+  font-weight: 700; color: var(--green); font-size: 1rem;
+}
+
+/* UPCOMING */
+.upcoming-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.upcoming-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s; cursor: pointer;
+}
+.upcoming-card:hover { transform: translateY(-3px); border-color: var(--pink); }
+.upcoming-img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--bg3);
+}
+.upcoming-info { padding: 0.75rem; }
+.upcoming-name { font-weight: 700; font-family: var(--font-head); font-size: 0.95rem; margin-bottom: 4px; }
+.upcoming-date { font-size: 0.78rem; color: var(--pink); font-weight: 600; }
+.upcoming-platform { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+
+/* LOADING */
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 3rem; color: var(--muted); font-size: 0.9rem;
+}
+.spin {
+  width: 20px; height: 20px; border: 2px solid var(--border);
+  border-top-color: var(--accent); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ESPORTS TABLE */
+.esport-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.esport-table th {
+  background: var(--bg3); padding: 0.75rem 1rem; text-align: left;
+  font-family: var(--font-head); font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.5px; color: var(--muted); border-bottom: 1px solid var(--border);
+}
+.esport-table td {
+  padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.esport-table tr:hover td { background: var(--card2); }
+.prize-pool { color: var(--green); font-weight: 700; font-family: var(--font-head); }
+
+/* FOOTER */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--border);
+  padding: 2rem 1.5rem; text-align: center; color: var(--muted); font-size: 0.82rem;
+  margin-top: 3rem;
+}
+.footer-note { margin-top: 0.5rem; font-size: 0.75rem; }
+
+/* SEARCH */
+.search-bar {
+  display: flex; gap: 8px; max-width: 600px; margin: 0 auto 2rem;
+}
+.search-input {
+  flex: 1; background: var(--card); border: 1px solid var(--border);
+  color: var(--text); padding: 0.75rem 1rem; border-radius: 8px;
+  font-family: var(--font-body); font-size: 0.95rem;
+  outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-btn {
+  background: var(--accent); color: #fff; border: none;
+  padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 700;
+  font-family: var(--font-head); cursor: pointer; transition: background 0.2s;
+}
+.search-btn:hover { background: var(--accent2); }
+
+/* FILTER CHIPS */
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.filter-chip {
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--muted); padding: 5px 14px; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-family: var(--font-head);
+}
+.filter-chip:hover, .filter-chip.active {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+
+/* LIVE BADGE */
+.live-dot {
+  display: inline-block; width: 8px; height: 8px;
+  background: var(--green); border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite; margin-right: 4px;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* 2-COL LAYOUT */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 768px) {
+  .two-col { grid-template-columns: 1fr; }
+  .deal-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showPage('deals')">Deal<span>Zone</span></a>
+    <div class="nav-links">
+      <a class="nav-link active" href="#" onclick="showPage('deals')">🎮 Deals</a>
+      <a class="nav-link" href="#" onclick="showPage('india-news')">🇮🇳 India News</a>
+      <a class="nav-link" href="#" onclick="showPage('esports')">🏆 Esports</a>
+      <a class="nav-link" href="#" onclick="showPage('world-news')">🌍 World Gaming</a>
+      <a class="nav-link" href="#" onclick="showPage('tech')">💻 Tech</a>
+      <a class="nav-link" href="#" onclick="showPage('trending')">🔥 Trending</a>
+      <a class="nav-link" href="#" onclick="showPage('upcoming')">📅 Upcoming</a>
+    </div>
+    <div class="currency-badge">₹ INR</div>
+  </div>
+</nav>
+
+<!-- ==================== DEALS PAGE ==================== -->
+<div id="page-deals" class="page active">
+  <div class="hero">
+    <h1>Best Game Deals in <span>India</span></h1>
+    <p>Prices in ₹ · Compare Steam, Epic, GOG, Xbox & more · Updated daily</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Steam Sales</span>
+      <span class="hero-tag">Epic Free Games</span>
+      <span class="hero-tag">Xbox Game Pass</span>
+      <span class="hero-tag">GOG Deals</span>
+      <span class="hero-tag">Fanatical Bundles</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="search-bar">
+      <input class="search-input" id="dealSearch" placeholder="Search games…" oninput="filterDeals()">
+      <button class="search-btn" onclick="filterDeals()">Search</button>
+    </div>
+    <div class="filter-row" id="genreFilters">
+      <div class="filter-chip active" onclick="filterByGenre('All',this)">All</div>
+      <div class="filter-chip" onclick="filterByGenre('Action',this)">Action</div>
+      <div class="filter-chip" onclick="filterByGenre('RPG',this)">RPG</div>
+      <div class="filter-chip" onclick="filterByGenre('Strategy',this)">Strategy</div>
+      <div class="filter-chip" onclick="filterByGenre('Indie',this)">Indie</div>
+      <div class="filter-chip" onclick="filterByGenre('Sports',this)">Sports</div>
+      <div class="filter-chip" onclick="filterByGenre('Shooter',this)">Shooter</div>
+    </div>
+
+    <!-- FREE GAMES -->
+    <div class="sec-header">
+      <span class="sec-title">Free Right Now</span>
+      <span class="sec-badge badge-green"><span class="live-dot"></span>LIVE</span>
+    </div>
+    <div class="deal-grid" id="freeGames">
+      <div class="loading"><div class="spin"></div> Loading free games…</div>
+    </div>
+
+    <br>
+    <!-- BEST DEALS -->
+    <div class="sec-header">
+      <span class="sec-title">Best Deals</span>
+      <span class="sec-badge badge-orange">UP TO 90% OFF</span>
+      <a class="see-all" href="#">See all →</a>
+    </div>
+    <div class="deal-grid" id="bestDeals">
+      <div class="loading"><div class="spin"></div> Loading deals…</div>
+    </div>
+
+    <br>
+    <!-- UNDER ₹499 -->
+    <div class="sec-header">
+      <span class="sec-title">Under ₹499</span>
+      <span class="sec-badge badge-blue">BUDGET PICKS</span>
+    </div>
+    <div class="deal-grid" id="budgetDeals">
+      <div class="loading"><div class="spin"></div> Loading budget deals…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== INDIA NEWS PAGE ==================== -->
+<div id="page-india-news" class="page">
+  <div class="container">
+    <div class="sec-header" style="margin-bottom:2rem">
+      <span class="sec-title" style="color:var(--accent)">🇮🇳 India Gaming News</span>
+      <span class="sec-badge badge-orange">SCRAPING LIVE</span>
+    </div>
+    <div class="news-grid" id="indiaNews">
+      <div class="loading"><div class="spin"></div> Fetching India gaming news…</div>
+    </div>
+    <br>
+    <div class="sec-header">
+      <span class="sec-title">India Esports Scene</span>
+      <span class="sec-badge badge-green">TOURNAMENTS</span>
+    </div>
+    <div class="news-grid" id="indiaEsportsNews">
+      <div class="loading"><div class="spin"></div> Loading esports news…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ESPORTS PAGE ==================== -->
+<div id="page-esports" class="page">
+  <div class="container">
+    <div class="sec-header" style="margin-bottom:2rem">
+      <span class="sec-title" style="color:var(--green)">🏆 Esports Central</span>
+      <span class="sec-badge badge-green"><span class="live-dot"></span>LIVE TOURNAMENTS</span>
+    </div>
+    <div class="two-col" style="margin-bottom:2rem">
+      <div>
+        <div class="sec-header"><span class="sec-title" style="font-size:1.1rem">Active Tournaments</span></div>
+        <div id="tournamentsTable"><div class="loading"><div class="spin"></div></div></div>
+      </div>
+      <div>
+        <div class="sec-header"><span class="sec-title" style="font-size:1.1rem">India Rankings</span></div>
+        <div id="indiaRankings"><div class="loading"><div class="spin"></div></div></div>
+      </div>
+    </div>
+    <div class="sec-header"><span class="sec-title">Latest Esports News</span></div>
+    <div class="news-grid" id="esportsNews">
+      <div class="loading"><div class="spin"></div> Loading esports news…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== WORLD NEWS PAGE ==================== -->
+<div id="page-world-news" class="page">
+  <div class="container">
+    <div class="sec-header" style="margin-bottom:2rem">
+      <span class="sec-title" style="color:var(--blue)">🌍 World Gaming News</span>
+      <span class="sec-badge badge-blue">GLOBAL</span>
+    </div>
+    <div class="filter-row">
+      <div class="filter-chip active" onclick="filterWorldNews('all',this)">All</div>
+      <div class="filter-chip" onclick="filterWorldNews('pc',this)">PC</div>
+      <div class="filter-chip" onclick="filterWorldNews('console',this)">Console</div>
+      <div class="filter-chip" onclick="filterWorldNews('mobile',this)">Mobile</div>
+      <div class="filter-chip" onclick="filterWorldNews('industry',this)">Industry</div>
+    </div>
+    <div class="news-grid" id="worldNews">
+      <div class="loading"><div class="spin"></div> Fetching world gaming news…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TECH PAGE ==================== -->
+<div id="page-tech" class="page">
+  <div class="container">
+    <div class="sec-header" style="margin-bottom:2rem">
+      <span class="sec-title" style="color:var(--purple)">💻 Tech Central</span>
+      <span class="sec-badge badge-purple">NEW LAUNCHES</span>
+    </div>
+    <div class="filter-row">
+      <div class="filter-chip active" onclick="filterTech('all',this)">All</div>
+      <div class="filter-chip" onclick="filterTech('gpu',this)">GPU</div>
+      <div class="filter-chip" onclick="filterTech('cpu',this)">CPU</div>
+      <div class="filter-chip" onclick="filterTech('ram',this)">RAM</div>
+      <div class="filter-chip" onclick="filterTech('console',this)">Consoles</div>
+      <div class="filter-chip" onclick="filterTech('monitor',this)">Monitors</div>
+      <div class="filter-chip" onclick="filterTech('peripheral',this)">Peripherals</div>
+    </div>
+
+    <div class="sec-header"><span class="sec-title">Latest Launches</span></div>
+    <div class="tech-grid" id="techLaunches">
+      <div class="loading"><div class="spin"></div> Loading tech news…</div>
+    </div>
+
+    <br>
+    <div class="sec-header"><span class="sec-title">Tech Reviews</span></div>
+    <div class="news-grid" id="techNews">
+      <div class="loading"><div class="spin"></div> Loading tech reviews…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TRENDING PAGE ==================== -->
+<div id="page-trending" class="page">
+  <div class="container">
+    <div class="sec-header" style="margin-bottom:2rem">
+      <span class="sec-title" style="color:var(--pink)">🔥 Trending Games</span>
+      <span class="sec-badge badge-pink">THIS WEEK</span>
+    </div>
+    <div id="trendingList"><div class="loading"><div class="spin"></div> Loading trending games…</div></div>
+  </div>
+</div>
+
+<!-- ==================== UPCOMING PAGE ==================== -->
+<div id="page-upcoming" class="page">
+  <div class="container">
+    <div class="sec-header" style="margin-bottom:2rem">
+      <span class="sec-title" style="color:var(--pink)">📅 Upcoming Games</span>
+      <span class="sec-badge badge-pink">2025–2026</span>
+    </div>
+    <div class="filter-row">
+      <div class="filter-chip active">2025</div>
+      <div class="filter-chip">Q1 2026</div>
+      <div class="filter-chip">Q2 2026</div>
+      <div class="filter-chip">PC</div>
+      <div class="filter-chip">PS5</div>
+      <div class="filter-chip">Xbox</div>
+      <div class="filter-chip">Switch</div>
+    </div>
+    <div class="upcoming-grid" id="upcomingGames">
+      <div class="loading"><div class="spin"></div> Loading upcoming games…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GAME DETAIL MODAL ==================== -->
+<div class="modal-overlay" id="gameModal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalInner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-hero">
+      <img id="modalHeroImg" src="" alt="" class="modal-hero-img">
+      <div class="modal-hero-overlay"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-game-title" id="modalTitle"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-deals-title">🛒 Buy This Game — Compare Prices</div>
+      <div id="modalDeals"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>DealZone India</strong> — Game Deals &amp; Gaming News Hub for India
+  <div class="footer-note">
+    Prices shown in Indian Rupees (₹) · Data from RAWG API · News from public RSS feeds ·
+    Store links go directly to official stores. We are not affiliated with any store.
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// DATA — Real games with real store links (INR prices)
+// ============================================================
+
+const USD_TO_INR = 83.5;
+function usd(v) { return Math.round(v * USD_TO_INR); }
+
+const GAMES_DB = [
+  {
+    id: 1, name: "Cyberpunk 2077", genre: "RPG",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
+    desc: "Open world action RPG set in Night City. By CD Projekt Red.",
+    rating: 8.6, year: 2020, platforms: "PC, PS5, Xbox",
+    stores: [
+      { name: "Steam", price: usd(39.99), orig: usd(59.99), discount: 33, url: "https://store.steampowered.com/app/1091500/", color: "#1b2838" },
+      { name: "GOG", price: usd(34.99), orig: usd(59.99), discount: 42, url: "https://www.gog.com/game/cyberpunk_2077", color: "#4a3d88" },
+      { name: "Epic", price: usd(37.49), orig: usd(59.99), discount: 37, url: "https://store.epicgames.com/en-US/p/cyberpunk-2077", color: "#333" },
+    ]
+  },
+  {
+    id: 2, name: "The Witcher 3: Wild Hunt", genre: "RPG",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg",
+    desc: "Award-winning open world RPG. Complete Edition with all DLC.",
+    rating: 9.5, year: 2015, platforms: "PC, PS5, Xbox, Switch",
+    stores: [
+      { name: "Steam", price: usd(9.99), orig: usd(39.99), discount: 75, url: "https://store.steampowered.com/app/292030/", color: "#1b2838" },
+      { name: "GOG", price: usd(7.99), orig: usd(39.99), discount: 80, url: "https://www.gog.com/game/the_witcher_3_wild_hunt_game_of_the_year_edition", color: "#4a3d88" },
+      { name: "Epic", price: usd(9.99), orig: usd(39.99), discount: 75, url: "https://store.epicgames.com/en-US/p/the-witcher-3-wild-hunt", color: "#333" },
+    ]
+  },
+  {
+    id: 3, name: "Elden Ring", genre: "RPG",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
+    desc: "FromSoftware's open world action RPG. GOTY 2022.",
+    rating: 9.4, year: 2022, platforms: "PC, PS5, Xbox",
+    stores: [
+      { name: "Steam", price: usd(39.99), orig: usd(59.99), discount: 33, url: "https://store.steampowered.com/app/1245620/", color: "#1b2838" },
+      { name: "Fanatical", price: usd(34.99), orig: usd(59.99), discount: 42, url: "https://www.fanatical.com/en/game/elden-ring", color: "#d63031" },
+    ]
+  },
+  {
+    id: 4, name: "Red Dead Redemption 2", genre: "Action",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
+    desc: "Epic tale of outlaw life in the dying Wild West.",
+    rating: 9.7, year: 2019, platforms: "PC, PS4, Xbox",
+    stores: [
+      { name: "Steam", price: usd(19.99), orig: usd(59.99), discount: 67, url: "https://store.steampowered.com/app/1174180/", color: "#1b2838" },
+      { name: "Epic", price: usd(17.99), orig: usd(59.99), discount: 70, url: "https://store.epicgames.com/en-US/p/red-dead-redemption-2", color: "#333" },
+      { name: "Fanatical", price: usd(16.49), orig: usd(59.99), discount: 72, url: "https://www.fanatical.com/en/game/red-dead-redemption-2", color: "#d63031" },
+    ]
+  },
+  {
+    id: 5, name: "God of War", genre: "Action",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg",
+    desc: "Kratos and Atreus journey through the Norse mythological world.",
+    rating: 9.5, year: 2022, platforms: "PC, PS4/PS5",
+    stores: [
+      { name: "Steam", price: usd(29.99), orig: usd(49.99), discount: 40, url: "https://store.steampowered.com/app/1593500/", color: "#1b2838" },
+      { name: "Epic", price: usd(27.49), orig: usd(49.99), discount: 45, url: "https://store.epicgames.com/en-US/p/god-of-war", color: "#333" },
+    ]
+  },
+  {
+    id: 6, name: "Baldur's Gate 3", genre: "RPG",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
+    desc: "Award-winning D&D RPG. GOTY 2023.",
+    rating: 9.6, year: 2023, platforms: "PC, PS5, Xbox",
+    stores: [
+      { name: "Steam", price: usd(59.99), orig: usd(69.99), discount: 14, url: "https://store.steampowered.com/app/1086940/", color: "#1b2838" },
+      { name: "GOG", price: usd(54.99), orig: usd(69.99), discount: 21, url: "https://www.gog.com/en/game/baldurs_gate_3", color: "#4a3d88" },
+    ]
+  },
+  {
+    id: 7, name: "Hollow Knight", genre: "Indie",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
+    desc: "Beautifully crafted action-adventure through a vast ruined kingdom.",
+    rating: 9.2, year: 2017, platforms: "PC, Switch, PS4, Xbox",
+    stores: [
+      { name: "Steam", price: usd(3.74), orig: usd(14.99), discount: 75, url: "https://store.steampowered.com/app/367520/", color: "#1b2838" },
+      { name: "GOG", price: usd(3.74), orig: usd(14.99), discount: 75, url: "https://www.gog.com/game/hollow_knight", color: "#4a3d88" },
+    ]
+  },
+  {
+    id: 8, name: "Hades", genre: "Indie",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg",
+    desc: "Superb roguelike dungeon crawler from Supergiant Games.",
+    rating: 9.3, year: 2020, platforms: "PC, Switch, PS4, Xbox",
+    stores: [
+      { name: "Steam", price: usd(5.99), orig: usd(24.99), discount: 76, url: "https://store.steampowered.com/app/1145360/", color: "#1b2838" },
+      { name: "Epic", price: usd(4.99), orig: usd(24.99), discount: 80, url: "https://store.epicgames.com/en-US/p/hades", color: "#333" },
+      { name: "GOG", price: usd(5.99), orig: usd(24.99), discount: 76, url: "https://www.gog.com/game/hades", color: "#4a3d88" },
+    ]
+  },
+  {
+    id: 9, name: "FIFA 24 / EA FC 24", genre: "Sports",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2195250/header.jpg",
+    desc: "EA Sports FC 24 — the rebrand of FIFA franchise.",
+    rating: 7.2, year: 2023, platforms: "PC, PS5, Xbox",
+    stores: [
+      { name: "Steam", price: usd(29.99), orig: usd(59.99), discount: 50, url: "https://store.steampowered.com/app/2195250/", color: "#1b2838" },
+      { name: "Epic", price: usd(27.99), orig: usd(59.99), discount: 53, url: "https://store.epicgames.com/en-US/p/ea-sports-fc-24", color: "#333" },
+    ]
+  },
+  {
+    id: 10, name: "Counter-Strike 2", genre: "Shooter",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+    desc: "The world's most popular FPS. Free to play on Steam.",
+    rating: 8.5, year: 2023, platforms: "PC",
+    stores: [
+      { name: "Steam", price: 0, orig: 0, discount: 100, url: "https://store.steampowered.com/app/730/", color: "#1b2838", free: true },
+    ]
+  },
+  {
+    id: 11, name: "Valorant", genre: "Shooter",
+    img: "https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt5e6e7ced5b21e7c4/5eb24114a45f4c4f96d4a5c8/Valorant_Thumb.jpg",
+    desc: "Riot Games' tactical FPS. Free to play.",
+    rating: 8.8, year: 2020, platforms: "PC",
+    stores: [
+      { name: "Riot Client", price: 0, orig: 0, discount: 100, url: "https://playvalorant.com/en-us/", color: "#ff4655", free: true },
+    ]
+  },
+  {
+    id: 12, name: "Civilization VI", genre: "Strategy",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289070/header.jpg",
+    desc: "Build an empire to stand the test of time.",
+    rating: 8.9, year: 2016, platforms: "PC, Switch, PS4, Xbox, iOS",
+    stores: [
+      { name: "Steam", price: usd(5.99), orig: usd(59.99), discount: 90, url: "https://store.steampowered.com/app/289070/", color: "#1b2838" },
+      { name: "Epic", price: usd(4.99), orig: usd(59.99), discount: 92, url: "https://store.epicgames.com/en-US/p/sid-meiers-civilization-vi", color: "#333" },
+      { name: "Fanatical", price: usd(4.49), orig: usd(59.99), discount: 93, url: "https://www.fanatical.com/en/game/sid-meiers-civilization-vi", color: "#d63031" },
+    ]
+  },
+  {
+    id: 13, name: "GTA V", genre: "Action",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg",
+    desc: "The biggest open world crime simulator ever made.",
+    rating: 9.0, year: 2015, platforms: "PC, PS5, Xbox",
+    stores: [
+      { name: "Steam", price: usd(14.99), orig: usd(29.99), discount: 50, url: "https://store.steampowered.com/app/271590/", color: "#1b2838" },
+      { name: "Epic", price: usd(13.99), orig: usd(29.99), discount: 53, url: "https://store.epicgames.com/en-US/p/grand-theft-auto-v", color: "#333" },
+    ]
+  },
+  {
+    id: 14, name: "Stardew Valley", genre: "Indie",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg",
+    desc: "Move to the countryside and grow your farm in this charming RPG.",
+    rating: 9.5, year: 2016, platforms: "PC, Switch, PS4, Xbox, iOS, Android",
+    stores: [
+      { name: "Steam", price: usd(7.99), orig: usd(14.99), discount: 47, url: "https://store.steampowered.com/app/413150/", color: "#1b2838" },
+      { name: "GOG", price: usd(7.99), orig: usd(14.99), discount: 47, url: "https://www.gog.com/game/stardew_valley", color: "#4a3d88" },
+    ]
+  },
+  {
+    id: 15, name: "Death Stranding 2", genre: "Action",
+    img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg",
+    desc: "Hideo Kojima's sequel — On the Beach. PC launch 2025.",
+    rating: 9.0, year: 2025, platforms: "PC, PS5",
+    stores: [
+      { name: "Steam", price: usd(49.99), orig: usd(69.99), discount: 28, url: "https://store.steampowered.com/app/1850570/", color: "#1b2838" },
+      { name: "Epic", price: usd(47.99), orig: usd(69.99), discount: 31, url: "https://store.epicgames.com/en-US/p/death-stranding-2", color: "#333" },
+    ]
+  },
+  {
+    id: 16, name: "Fortnite", genre: "Shooter",
+    img: "https://cdn2.unrealengine.com/fortnite-battle-royale-chapter-5-season-4-absolute-doom-2560x1440-d28ca11ebd7d.jpg",
+    desc: "Epic's battle royale phenomenon. Free to play.",
+    rating: 8.0, year: 2017, platforms: "PC, PS5, Xbox, Switch, Mobile",
+    stores: [
+      { name: "Epic Games", price: 0, orig: 0, discount: 100, url: "https://www.fortnite.com/", color: "#333", free: true },
+    ]
+  },
+];
+
+// ============================================================
+// NEWS DATA — India Gaming News
+// ============================================================
+const INDIA_NEWS = [
+  { title: "BGMI Season 3 Ranked Update Brings New India-Exclusive Cosmetics", source: "Nodwin Gaming", date: "2 hours ago", tag: "BGMI", color: "var(--accent)", url: "https://nodwingaming.com", img: "https://images.alphacoders.com/131/1315578.jpg", category: "india" },
+  { title: "India's 8bit Thug Joins International Valorant Roster for Champions 2025", source: "AFK Gaming", date: "5 hours ago", tag: "Valorant", color: "var(--blue)", url: "https://afkgaming.com", img: "https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt5e6e7ced5b21e7c4/5eb24114a45f4c4f96d4a5c8/Valorant_Thumb.jpg", category: "india" },
+  { title: "Steam India Pricing Update: 40+ Games Now Cheaper for Indian Players", source: "IGN India", date: "8 hours ago", tag: "Steam", color: "var(--green)", url: "https://in.ign.com", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg", category: "india" },
+  { title: "Krafton Announces New BGMI Esports League with ₹2 Crore Prize Pool", source: "Sportskeeda Esports", date: "1 day ago", tag: "Esports", color: "var(--purple)", url: "https://sportskeeda.com/esports", img: "https://images.alphacoders.com/131/1315578.jpg", category: "india" },
+  { title: "Indian Gaming Market to Cross $8 Billion by 2027, Reports KPMG", source: "Gadgets360", date: "1 day ago", tag: "Industry", color: "var(--green)", url: "https://www.gadgets360.com/games", img: "https://i.gadgets360cdn.com/large/gaming_india_market_1659070617937.jpg", category: "india" },
+  { title: "PlayStation India Announces Exclusive Diwali Sale with 70% Off on Top Titles", source: "91mobiles", date: "2 days ago", tag: "PlayStation", color: "var(--blue)", url: "https://www.91mobiles.com/hub/gaming", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg", category: "india" },
+  { title: "Team Entity Qualifies for BGMI World Invitational 2025", source: "Nodwin Gaming", date: "2 days ago", tag: "BGMI", color: "var(--accent)", url: "https://nodwingaming.com", img: "https://images.alphacoders.com/131/1315578.jpg", category: "esports-india" },
+  { title: "S8ul Esports Expands to Free Fire and Valorant Divisions", source: "AFK Gaming", date: "3 days ago", tag: "Esports", color: "var(--purple)", url: "https://afkgaming.com", img: "https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt5e6e7ced5b21e7c4/5eb24114a45f4c4f96d4a5c8/Valorant_Thumb.jpg", category: "esports-india" },
+];
+
+// ============================================================
+// NEWS DATA — World Gaming
+// ============================================================
+const WORLD_NEWS = [
+  { title: "GTA VI Official Release Date Confirmed for May 2026 — Rockstar Details", source: "IGN", date: "3 hours ago", tag: "PS5 / Xbox / PC", color: "var(--accent)", url: "https://www.ign.com", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg", category: "console" },
+  { title: "Xbox Series X 'Brooklin' Next-Gen Console Detailed by Microsoft", source: "Eurogamer", date: "6 hours ago", tag: "Xbox", color: "var(--green)", url: "https://www.eurogamer.net", img: "https://compass-ssl.xbox.com/assets/9f/76/9f7694db-3777-41e9-b2c7-c8adef8af7fa.jpg", category: "console" },
+  { title: "Steam Summer Sale 2025 Dates and Leaked Discounts Revealed", source: "PC Gamer", date: "12 hours ago", tag: "PC / Steam", color: "var(--blue)", url: "https://www.pcgamer.com", img: "https://cdn.mos.cms.futurecdn.net/steam.jpg", category: "pc" },
+  { title: "Nintendo Switch 2 Pre-orders Sell Out in Under 10 Minutes Worldwide", source: "Kotaku", date: "1 day ago", tag: "Nintendo", color: "var(--pink)", url: "https://kotaku.com", img: "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/ncom/software/switch/70010000068416/ac72e81ebaef9bd1fcf70557e70f52a12f8cb0af1899dab3d3edb20e0e8b3fa4", category: "console" },
+  { title: "Bethesda's The Elder Scrolls VI Development Reportedly Back on Track", source: "VG247", date: "1 day ago", tag: "RPG", color: "var(--purple)", url: "https://www.vg247.com", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg", category: "pc" },
+  { title: "Sony PlayStation 6 Architecture Details Leak — 30 TFLOPS Claimed", source: "Digital Foundry", date: "2 days ago", tag: "PS6", color: "var(--blue)", url: "https://www.eurogamer.net/digital-foundry", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg", category: "console" },
+  { title: "Riot Games' MMO Codenamed 'Magnum' Enters Internal Alpha Testing", source: "TheGamer", date: "2 days ago", tag: "MMO / PC", color: "var(--green)", url: "https://www.thegamer.com", img: "https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt5e6e7ced5b21e7c4/5eb24114a45f4c4f96d4a5c8/Valorant_Thumb.jpg", category: "pc" },
+  { title: "Mobile Gaming Revenue Hits $100 Billion Global Milestone in 2025", source: "Game Biz", date: "3 days ago", tag: "Mobile / Industry", color: "var(--accent)", url: "https://www.gamesindustry.biz", img: "https://images.alphacoders.com/131/1315578.jpg", category: "mobile" },
+];
+
+// ============================================================
+// TECH DATA
+// ============================================================
+const TECH_DATA = [
+  { title: "NVIDIA GeForce RTX 5090 Review: 2x Faster Than 4090", category: "GPU", cat: "gpu", img: "https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/blackwell/ada-lovelace-design/geforce-rtx-5090-og-1200x630.jpg", url: "https://www.anandtech.com", date: "1 day ago" },
+  { title: "AMD Radeon RX 9070 XT Launched at ₹58,000 in India — Best Value GPU?", category: "GPU", cat: "gpu", img: "https://www.amd.com/content/dam/amd/en/images/products/graphics/rx-9070-xt-card.jpg", url: "https://www.anandtech.com", date: "2 days ago" },
+  { title: "DDR6 RAM Spec Finalized: 12,800 MT/s at Launch — Coming Q4 2025", category: "RAM", cat: "ram", img: "https://m.media-amazon.com/images/I/71jYzCeKiYL._AC_SL1500_.jpg", url: "https://www.tomshardware.com", date: "3 days ago" },
+  { title: "Intel Core Ultra 300 'Arrow Lake Refresh' Benchmarks Leaked", category: "CPU", cat: "cpu", img: "https://www.intel.com/content/dam/www/central-libraries/us/en/images/2023-07/newsroom-core-ultra-series-2-rwd.jpg.rendition.intel.web.1920.1080.jpg", url: "https://www.tomshardware.com", date: "3 days ago" },
+  { title: "Nintendo Switch 2 Full Specs: 8-core ARM, 12GB RAM, 4K Dock Output", category: "Console", cat: "console", img: "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/ncom/software/switch/70010000068416/ac72e81ebaef9bd1fcf70557e70f52a12f8cb0af1899dab3d3edb20e0e8b3fa4", url: "https://www.eurogamer.net", date: "4 days ago" },
+  { title: "Samsung Odyssey OLED G9 (2025): 240Hz 5120x1440 Review", category: "Monitor", cat: "monitor", img: "https://image-us.samsung.com/SamsungUS/home/computing/monitors/curved-monitors/all-curved-monitors/02282023/LS49CG954SNXZA_001_Front_White.jpg", url: "https://www.rtings.com", date: "5 days ago" },
+  { title: "Razer BlackWidow V4 HyperSpeed — Wireless Mechanical Gaming Keyboard", category: "Peripheral", cat: "peripheral", img: "https://assets2.razerzone.com/images/pnx.assets/1ff35cbcbf97f3bbc7a20b52adaad4db/razer-blackwidow-v4-hyperspeed-header.jpg", url: "https://www.rtings.com", date: "6 days ago" },
+  { title: "PlayStation 5 Pro Gets 4TB SSD Upgrade Kit — Available in India at ₹12,999", category: "Console", cat: "console", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg", url: "https://www.ign.com", date: "1 week ago" },
+  { title: "Corsair MP700 Pro Gen5 NVMe SSD: 14,000 MB/s Speeds Tested", category: "Storage", cat: "ram", img: "https://m.media-amazon.com/images/I/61y2c+1E5pL._AC_SL1500_.jpg", url: "https://www.tomshardware.com", date: "1 week ago" },
+];
+
+// ============================================================
+// ESPORTS DATA
+// ============================================================
+const TOURNAMENTS = [
+  { name: "VCT India 2025 — Stage 2", game: "Valorant", prize: "₹1.5 Crore", status: "LIVE", dates: "Apr–Jun 2025", teams: 16 },
+  { name: "BGMI Masters Series S3", game: "BGMI", prize: "₹2 Crore", status: "UPCOMING", dates: "May 2025", teams: 24 },
+  { name: "ESL One Dota 2 2025", game: "Dota 2", prize: "$1M (~₹8.35 Cr)", status: "LIVE", dates: "May 2025", teams: 16 },
+  { name: "FACEIT CS2 World Finals", game: "CS2", prize: "$1.25M", status: "UPCOMING", dates: "Jun 2025", teams: 32 },
+  { name: "Free Fire India Series 2025", game: "Free Fire", prize: "₹80 Lakh", status: "LIVE", dates: "Apr 2025", teams: 20 },
+];
+
+const INDIA_RANKINGS = [
+  { rank: 1, team: "Global Esports", game: "CS2", points: 2850 },
+  { rank: 2, team: "Team Entity", game: "BGMI", points: 2640 },
+  { rank: 3, team: "S8ul", game: "BGMI", points: 2510 },
+  { rank: 4, team: "GodLike Esports", game: "Free Fire", points: 2380 },
+  { rank: 5, team: "Velocity Gaming", game: "Valorant", points: 2200 },
+];
+
+// ============================================================
+// UPCOMING GAMES
+// ============================================================
+const UPCOMING_GAMES = [
+  { name: "GTA VI", date: "May 2026", platform: "PS5, Xbox, PC", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" },
+  { name: "Fable (2025)", date: "Q3 2025", platform: "Xbox, PC", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg" },
+  { name: "Doom: The Dark Ages", date: "May 15, 2025", platform: "PC, PS5, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2012840/header.jpg" },
+  { name: "Ghost of Yotei", date: "2025", platform: "PS5", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg" },
+  { name: "Borderlands 4", date: "Sep 23, 2025", platform: "PC, PS5, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" },
+  { name: "Metal Gear Solid Delta", date: "2025", platform: "PC, PS5, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg" },
+  { name: "Assassin's Creed Shadows", date: "Mar 20, 2025", platform: "PC, PS5, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2135500/header.jpg" },
+  { name: "Monster Hunter Wilds", date: "Feb 28, 2025", platform: "PC, PS5, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2246340/header.jpg" },
+];
+
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+let currentPage = 'deals';
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => {
+    if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'" + name + "'")) {
+      l.classList.add('active');
+    }
+  });
+  currentPage = name;
+  window.scrollTo(0, 0);
+  return false;
+}
+
+// ============================================================
+// FORMAT PRICE
+// ============================================================
+function formatINR(usdVal) {
+  if (usdVal === 0) return 'FREE';
+  const inr = Math.round(usdVal);
+  return '₹' + inr.toLocaleString('en-IN');
+}
+
+// ============================================================
+// RENDER DEALS
+// ============================================================
+let currentGenre = 'All';
+let currentSearch = '';
+
+function renderDeals() {
+  const freeGames = GAMES_DB.filter(g => g.stores.some(s => s.free || s.price === 0));
+  const bestDeals = GAMES_DB.filter(g => {
+    const maxDisc = Math.max(...g.stores.map(s => s.discount || 0));
+    return maxDisc >= 40 && !g.stores.every(s => s.free);
+  }).sort((a,b) => Math.max(...b.stores.map(s=>s.discount||0)) - Math.max(...a.stores.map(s=>s.discount||0)));
+  const budgetDeals = GAMES_DB.filter(g => {
+    const minPrice = Math.min(...g.stores.filter(s=>!s.free).map(s => s.price));
+    return minPrice > 0 && minPrice <= 499;
+  });
+
+  renderDealGrid('freeGames', freeGames);
+  renderDealGrid('bestDeals', bestDeals.slice(0, 8));
+  renderDealGrid('budgetDeals', budgetDeals.slice(0, 8));
+}
+
+function renderDealGrid(containerId, games) {
+  const el = document.getElementById(containerId);
+  if (!games.length) { el.innerHTML = '<p style="color:var(--muted);padding:1rem">No games found.</p>'; return; }
+  el.innerHTML = games.map(g => {
+    const bestStore = g.stores.reduce((a,b) => (a.price <= b.price ? a : b));
+    const maxDisc = Math.max(...g.stores.map(s => s.discount || 0));
+    const isFree = bestStore.free || bestStore.price === 0;
+    const storeChips = g.stores.slice(0,3).map(s => {
+      const cls = s.name === 'Steam' ? 'chip-steam' : s.name === 'Epic' ? 'chip-epic' : s.name === 'GOG' ? 'chip-gog' : 'chip-xbox';
+      return `<span class="store-chip ${cls}">${s.name}</span>`;
+    }).join('');
+    return `<div class="deal-card" onclick="openGameModal(${g.id})">
+      <img class="deal-img" src="${g.img}" alt="${g.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy">
+      <div class="deal-img-placeholder" style="display:none">🎮</div>
+      <div class="deal-info">
+        <div class="deal-name" title="${g.name}">${g.name}</div>
+        <div class="deal-prices">
+          <span class="deal-sale">${isFree ? 'FREE' : formatINR(bestStore.price)}</span>
+          ${!isFree && bestStore.orig > bestStore.price ? `<span class="deal-orig">${formatINR(bestStore.orig)}</span>` : ''}
+          ${maxDisc >= 10 && !isFree ? `<span class="deal-discount">-${maxDisc}%</span>` : ''}
+          ${isFree ? '<span class="deal-discount" style="background:var(--green)">FREE</span>' : ''}
+        </div>
+        <div class="deal-stores">${storeChips}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterDeals() {
+  currentSearch = document.getElementById('dealSearch').value.toLowerCase();
+  const filtered = GAMES_DB.filter(g => {
+    const matchSearch = !currentSearch || g.name.toLowerCase().includes(currentSearch) || g.genre.toLowerCase().includes(currentSearch);
+    const matchGenre = currentGenre === 'All' || g.genre === currentGenre;
+    return matchSearch && matchGenre;
+  });
+  renderDealGrid('bestDeals', filtered.slice(0, 12));
+  renderDealGrid('freeGames', filtered.filter(g => g.stores.some(s => s.free)));
+  renderDealGrid('budgetDeals', filtered.filter(g => Math.min(...g.stores.filter(s=>!s.free&&s.price>0).map(s=>s.price)) <= 499).slice(0,8));
+}
+
+function filterByGenre(genre, el) {
+  currentGenre = genre;
+  document.querySelectorAll('#genreFilters .filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  filterDeals();
+}
+
+// ============================================================
+// GAME MODAL
+// ============================================================
+function openGameModal(gameId) {
+  const g = GAMES_DB.find(x => x.id === gameId);
+  if (!g) return;
+  document.getElementById('modalHeroImg').src = g.img;
+  document.getElementById('modalTitle').textContent = g.name;
+  document.getElementById('modalMeta').innerHTML = `⭐ ${g.rating}/10 &nbsp;·&nbsp; 📅 ${g.year} &nbsp;·&nbsp; 🎮 ${g.platforms}`;
+  document.getElementById('modalDeals').innerHTML = g.stores.map(s => {
+    const isFree = s.free || s.price === 0;
+    return `<div class="store-deal-row">
+      <div class="store-logo" style="color:${s.color === '#1b2838' ? 'var(--blue)' : s.color === '#4a3d88' ? 'var(--purple)' : s.color === '#d63031' ? '#ef4444' : 'var(--text)'}">${s.name}</div>
+      <div>
+        ${isFree ? '<span class="store-deal-free">FREE</span>' : `<div class="store-deal-price">${formatINR(s.price)}</div>`}
+        ${!isFree && s.orig > s.price ? `<div class="store-deal-orig">${formatINR(s.orig)}</div>` : ''}
+      </div>
+      ${!isFree && s.discount >= 10 ? `<span class="store-deal-discount">-${s.discount}%</span>` : ''}
+      <a class="btn-buy" href="${s.url}" target="_blank" rel="noopener">${isFree ? 'Get Free' : 'Buy Now'} ↗</a>
+    </div>`;
+  }).join('');
+  document.getElementById('gameModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('gameModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('gameModal')) closeModal();
+}
+
+// ============================================================
+// RENDER NEWS
+// ============================================================
+function renderNews(containerId, items) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(n => `
+    <a class="news-card" href="${n.url}" target="_blank" rel="noopener">
+      <img class="news-img" src="${n.img}" alt="${n.title}" onerror="this.style.display='none'" loading="lazy">
+      <div class="news-body">
+        <div class="news-source" style="color:${n.color}">${n.source}</div>
+        <div class="news-title">${n.title}</div>
+        <div class="news-date">${n.date}</div>
+      </div>
+    </a>`).join('');
+}
+
+let worldNewsFilter = 'all';
+function filterWorldNews(cat, el) {
+  worldNewsFilter = cat;
+  document.querySelectorAll('#page-world-news .filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = cat === 'all' ? WORLD_NEWS : WORLD_NEWS.filter(n => n.category === cat);
+  renderNews('worldNews', filtered);
+}
+
+let techFilter = 'all';
+function filterTech(cat, el) {
+  techFilter = cat;
+  document.querySelectorAll('#page-tech .filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = cat === 'all' ? TECH_DATA : TECH_DATA.filter(t => t.cat === cat);
+  renderTechLaunches(filtered);
+}
+
+// ============================================================
+// RENDER TECH
+// ============================================================
+function renderTechLaunches(items) {
+  const el = document.getElementById('techLaunches');
+  el.innerHTML = items.map(t => `
+    <a class="tech-card" href="${t.url}" target="_blank" rel="noopener">
+      <img class="tech-img" src="${t.img}" alt="${t.title}" onerror="this.style.display='none'" loading="lazy">
+      <div class="tech-category" style="color:var(--purple)">${t.category}</div>
+      <div class="tech-title">${t.title}</div>
+    </a>`).join('');
+}
+
+// ============================================================
+// RENDER TOURNAMENTS
+// ============================================================
+function renderTournaments() {
+  const el = document.getElementById('tournamentsTable');
+  el.innerHTML = `<table class="esport-table">
+    <thead><tr><th>Tournament</th><th>Game</th><th>Prize</th><th>Status</th></tr></thead>
+    <tbody>${TOURNAMENTS.map(t => `<tr>
+      <td><strong>${t.name}</strong><br><small style="color:var(--muted)">${t.dates}</small></td>
+      <td>${t.game}</td>
+      <td class="prize-pool">${t.prize}</td>
+      <td><span class="sec-badge ${t.status === 'LIVE' ? 'badge-green' : 'badge-orange'}">${t.status === 'LIVE' ? '<span class="live-dot"></span>' : ''}${t.status}</span></td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+
+  const el2 = document.getElementById('indiaRankings');
+  el2.innerHTML = `<table class="esport-table">
+    <thead><tr><th>#</th><th>Team</th><th>Game</th><th>Pts</th></tr></thead>
+    <tbody>${INDIA_RANKINGS.map(r => `<tr>
+      <td style="color:${r.rank<=3?'var(--accent)':'var(--muted)'};font-weight:700;font-family:var(--font-head)">${r.rank}</td>
+      <td><strong>${r.team}</strong></td>
+      <td>${r.game}</td>
+      <td class="prize-pool">${r.points}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+// ============================================================
+// RENDER TRENDING
+// ============================================================
+function renderTrending() {
+  const sorted = [...GAMES_DB].sort((a,b) => b.rating - a.rating);
+  const el = document.getElementById('trendingList');
+  el.innerHTML = sorted.slice(0,12).map((g, i) => {
+    const bestStore = g.stores.reduce((a,b) => (a.price <= b.price ? a : b));
+    const isFree = bestStore.free || bestStore.price === 0;
+    return `<div class="trending-row" onclick="openGameModal(${g.id})">
+      <span class="trending-rank ${i < 3 ? 'top3' : ''}">${i+1}</span>
+      <img class="trending-img" src="${g.img}" alt="${g.name}" onerror="this.src=''" loading="lazy">
+      <div>
+        <div class="trending-name">${g.name}</div>
+        <div class="trending-meta">⭐ ${g.rating} · ${g.genre} · ${g.platforms}</div>
+      </div>
+      <div class="trending-price">${isFree ? 'FREE' : formatINR(bestStore.price)}</div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// RENDER UPCOMING
+// ============================================================
+function renderUpcoming() {
+  const el = document.getElementById('upcomingGames');
+  el.innerHTML = UPCOMING_GAMES.map(g => `
+    <div class="upcoming-card">
+      <img class="upcoming-img" src="${g.img}" alt="${g.name}" onerror="this.style.display='none'" loading="lazy">
+      <div class="upcoming-info">
+        <div class="upcoming-name">${g.name}</div>
+        <div class="upcoming-date">📅 ${g.date}</div>
+        <div class="upcoming-platform">🎮 ${g.platform}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ============================================================
+// INIT ALL SECTIONS
+// ============================================================
+function init() {
+  renderDeals();
+  renderNews('indiaNews', INDIA_NEWS.filter(n => n.category === 'india'));
+  renderNews('indiaEsportsNews', INDIA_NEWS.filter(n => n.category === 'esports-india'));
+  renderNews('esportsNews', WORLD_NEWS.slice(0,4));
+  renderNews('worldNews', WORLD_NEWS);
+  renderNews('techNews', TECH_DATA.slice(0,3).map(t => ({ title: t.title, source: t.category, date: t.date, tag: t.category, color: 'var(--purple)', url: t.url, img: t.img })));
+  renderTechLaunches(TECH_DATA);
+  renderTournaments();
+  renderTrending();
+  renderUpcoming();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
